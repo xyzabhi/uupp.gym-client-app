@@ -4,7 +4,7 @@ export const COLORS = {
   background: '#FFFFFF',
   /** Light fill for rows or chips on top of white (e.g. secondary actions) */
   surfaceSubtle: '#F4F4F5',
-  card: '#FFFFFF',
+  card: '#faf8f5',
   hero: '#ECEAE0',
   text: '#000000',
   textMuted: '#808080',

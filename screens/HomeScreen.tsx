@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { COLORS } from '../theme/colors';
 import CalorieTrackerCard from '../components/CalorieTrackerCard';
 import HomeScreenHeader from '../components/HomeScreenHeader';
+import TodayWorkOutCard from '../components/TodayWorkOutCard';
 
 export default function HomeScreen() {
   return (
@@ -15,6 +16,7 @@ export default function HomeScreen() {
 
       <View>
         <HomeScreenHeader name="Abhinav" />
+        <TodayWorkOutCard title="Push Day" muscles={['Chest', 'Shoulders', 'Triceps']} />
         <CalorieTrackerCard />
       </View>
     </ScrollView>
