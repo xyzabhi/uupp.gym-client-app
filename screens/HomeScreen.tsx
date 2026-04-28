@@ -14,9 +14,7 @@ export default function HomeScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-
-
-      <View>
+      <View style={styles.stack}>
         <HomeScreenHeader name="Abhinav" />
         <TodayWorkOutCard title="Push Day" muscles={['Chest', 'Shoulders', 'Triceps']} />
         <CalorieTrackerCard />
@@ -36,36 +34,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 120,
-    gap: 16,
   },
-  title: {
-    fontSize: 28,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-  },
-  lead: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-  },
-  card: {
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
-  },
-  cardTitle: {
-    fontSize: 14,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 8,
-  },
-  cardBody: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
+  stack: {
+    gap: theme.spacing.lg,
   },
 });

@@ -96,23 +96,12 @@ export default function MealsCard() {
 
 const styles = StyleSheet.create({
   card: {
-    marginVertical: 16,
     backgroundColor: theme.colors.card,
     borderRadius: 20,
-    paddingVertical: 16,
-    paddingHorizontal: 18,
+    padding: 18,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.06,
-        shadowRadius: 20,
-      },
-      android: { elevation: 3 },
-      default: {},
-    }),
+    ...theme.homeCardShadow,
   },
   row: {
     flexDirection: 'row',

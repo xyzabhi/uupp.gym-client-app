@@ -1,7 +1,6 @@
 import { FontAwesome5, Ionicons } from '@expo/vector-icons';
 import {
   Image,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -108,19 +107,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.border,
     overflow: 'hidden',
-    marginVertical: 16,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.08,
-        shadowRadius: 24,
-      },
-      android: {
-        elevation: 5,
-      },
-      default: {},
-    }),
+    ...theme.homeCardShadow,
   },
   inner: {
     backgroundColor: theme.colors.card,

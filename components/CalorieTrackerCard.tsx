@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { theme } from '../theme/theme';
 
@@ -219,21 +219,10 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.colors.card,
     borderRadius: 20,
-    padding: 20,
+    padding: 18,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.06,
-        shadowRadius: 20,
-      },
-      android: {
-        elevation: 3,
-      },
-      default: {},
-    }),
+    ...theme.homeCardShadow,
   },
   summaryRow: {
     flexDirection: 'row',
