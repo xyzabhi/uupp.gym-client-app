@@ -25,6 +25,9 @@ export const COLORS = {
   macroFatSoft: '#FFF8E7',
   macroProtein: '#FF6347',
   macroProteinSoft: '#FFE4E0',
+  /** Hydration UI */
+  water: '#0EA5E9',
+  waterSoft: '#E0F2FE',
 } as const;
 
 export type AppColors = typeof COLORS;

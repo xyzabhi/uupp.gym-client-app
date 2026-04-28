@@ -5,6 +5,7 @@ import CalorieTrackerCard from '../components/CalorieTrackerCard';
 import HomeScreenHeader from '../components/HomeScreenHeader';
 import TodayWorkOutCard from '../components/TodayWorkOutCard';
 import MealsCard from '../components/MealsCard';
+import WaterCounter from '../components/WaterCounter';
 
 export default function HomeScreen() {
   return (
@@ -20,6 +21,7 @@ export default function HomeScreen() {
         <TodayWorkOutCard title="Push Day" muscles={['Chest', 'Shoulders', 'Triceps']} />
         <CalorieTrackerCard />
         <MealsCard />
+        <WaterCounter />
       </View>
     </ScrollView>
   );
