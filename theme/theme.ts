@@ -1,4 +1,5 @@
 import { COLORS } from './colors';
+import { fonts } from './fonts';
 
 /**
  * App design tokens. Use `theme.colors` for colors (includes `background`, etc.)
@@ -17,6 +18,7 @@ export const spacing = {
 export const theme = {
   colors: COLORS,
   spacing,
+  fonts,
 } as const;
 
 export type AppTheme = typeof theme;

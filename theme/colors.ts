@@ -18,6 +18,13 @@ export const COLORS = {
   border: '#E5E7EB',
   inactive: '#94A3B8',
   dark: '#0F172A',
+  /** Calorie tracker / macro accents (reference UI) */
+  forest: '#2D5A41',
+  forestSoft: '#E8F0EC',
+  macroFat: '#FFA500',
+  macroFatSoft: '#FFF8E7',
+  macroProtein: '#FF6347',
+  macroProteinSoft: '#FFE4E0',
 } as const;
 
 export type AppColors = typeof COLORS;

@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 14,
-    fontWeight: '400',
+    fontFamily: theme.fonts.regular,
     color: theme.colors.textMuted,
   },
   nameRow: {
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 24,
-    fontWeight: '600',
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.text,
   },
   emoji: {
@@ -99,6 +99,7 @@ const styles = StyleSheet.create({
   },
   streakNum: {
     fontSize: 14,
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.text,
   },
   bellButton: {

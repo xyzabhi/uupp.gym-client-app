@@ -1,6 +1,6 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { theme } from '../theme/theme';
 import CalorieTrackerCard from '../components/CalorieTrackerCard';
 import HomeScreenHeader from '../components/HomeScreenHeader';
 import TodayWorkOutCard from '../components/TodayWorkOutCard';
@@ -26,7 +26,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.colors.background,
   },
   content: {
     paddingHorizontal: 20,
@@ -36,30 +36,32 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '800',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
   },
   lead: {
     fontSize: 15,
     lineHeight: 22,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
   },
   card: {
-    backgroundColor: COLORS.surfaceSubtle,
+    backgroundColor: theme.colors.surfaceSubtle,
     borderRadius: 16,
     padding: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: theme.colors.border,
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
     marginBottom: 8,
   },
   cardBody: {
     fontSize: 14,
     lineHeight: 20,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
   },
 });

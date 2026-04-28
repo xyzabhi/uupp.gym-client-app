@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     backgroundColor: theme.colors.card,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.colors.border,
     overflow: 'hidden',
     marginVertical: 16,
@@ -147,6 +147,7 @@ const styles = StyleSheet.create({
   },
   kicker: {
     fontSize: 11,
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.brand,
     textTransform: 'uppercase',
   },
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 36,
-    fontWeight: '600',
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.text,
     letterSpacing: -0.6,
     lineHeight: 36,
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: theme.colors.textMuted,
-    fontWeight: '500',
+    fontFamily: theme.fonts.medium,
     marginBottom: 18,
   },
   stats: {
@@ -195,13 +196,13 @@ const styles = StyleSheet.create({
   },
   statValue: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.text,
     lineHeight: 32,
   },
   statUnit: {
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: theme.fonts.semibold,
     color: theme.colors.textMuted,
     marginTop: 2,
     textAlign: 'center',
@@ -222,7 +223,7 @@ const styles = StyleSheet.create({
   },
   ctaLabel: {
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: theme.fonts.semibold,
     color: '#FFFFFF',
   },
   imageColumn: {
