@@ -1,20 +1,126 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import FloatingBottomNav, { TabKey } from './components/FloatingBottomNav';
+import { theme } from './theme/theme';
+import HomeScreen from './screens/HomeScreen';
+import WorkoutsScreen from './screens/WorkoutsScreen';
+import ProgressScreen from './screens/ProgressScreen';
+
+const SCREENS: Record<TabKey, React.ComponentType> = {
+  home: HomeScreen,
+  workouts: WorkoutsScreen,
+  progress: ProgressScreen,
+};
+
+/** Tab order: moving right in the bar = “forward” (incoming screen from the right) */
+const TAB_ORDER: TabKey[] = ['home', 'workouts', 'progress'];
+
+function tabIndex(key: TabKey): number {
+  return TAB_ORDER.indexOf(key);
+}
+
+const EXIT_MS = 140;
+const ENTER_MS = 220;
+const SLIDE = 32;
+
+function AppShell() {
+  const [active, setActive] = useState<TabKey>('home');
+  const [displayedTab, setDisplayedTab] = useState<TabKey>('home');
+  const opacity = useRef(new Animated.Value(1)).current;
+  const translateX = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (active === displayedTab) {
+      return;
+    }
+
+    let cancelled = false;
+
+    const forward = tabIndex(active) > tabIndex(displayedTab);
+    const exitX = forward ? -SLIDE : SLIDE;
+    const enterFromX = forward ? SLIDE : -SLIDE;
+
+    opacity.stopAnimation();
+    translateX.stopAnimation();
+
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: EXIT_MS,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.timing(translateX, {
+        toValue: exitX,
+        duration: EXIT_MS,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start(({ finished }) => {
+      if (!finished || cancelled) {
+        return;
+      }
+      setDisplayedTab(active);
+      translateX.setValue(enterFromX);
+      opacity.setValue(0);
+      Animated.parallel([
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: ENTER_MS,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateX, {
+          toValue: 0,
+          duration: ENTER_MS,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [active, displayedTab]);
+
+  const ActiveScreen = SCREENS[displayedTab];
+
+  return (
+    <SafeAreaView edges={['top']} style={styles.safe}>
+      <Animated.View
+        style={[
+          styles.content,
+          {
+            opacity,
+            transform: [{ translateX }],
+          },
+        ]}
+      >
+        <ActiveScreen />
+      </Animated.View>
+      <FloatingBottomNav activeKey={active} onChange={setActive} />
+      <StatusBar style="dark" />
+    </SafeAreaView>
+  );
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <AppShell />
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  safe: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: theme.colors.background,
+  },
+  content: {
+    flex: 1,
   },
 });
