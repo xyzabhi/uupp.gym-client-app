@@ -4,6 +4,7 @@ import { theme } from '../theme/theme';
 import CalorieTrackerCard from '../components/CalorieTrackerCard';
 import HomeScreenHeader from '../components/HomeScreenHeader';
 import TodayWorkOutCard from '../components/TodayWorkOutCard';
+import MealsCard from '../components/MealsCard';
 
 export default function HomeScreen() {
   return (
@@ -18,6 +19,7 @@ export default function HomeScreen() {
         <HomeScreenHeader name="Abhinav" />
         <TodayWorkOutCard title="Push Day" muscles={['Chest', 'Shoulders', 'Triceps']} />
         <CalorieTrackerCard />
+        <MealsCard />
       </View>
     </ScrollView>
   );
