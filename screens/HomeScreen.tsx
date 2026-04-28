@@ -1,6 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { COLORS } from '../theme/colors';
+import CalorieTrackerCard from '../components/CalorieTrackerCard';
+import HomeScreenHeader from '../components/HomeScreenHeader';
 
 export default function HomeScreen() {
   return (
@@ -9,33 +11,11 @@ export default function HomeScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <Text style={styles.title}>Home</Text>
-      <Text style={styles.lead}>
-        Dummy dashboard text. Use this area later for greeting, today&apos;s workout, and quick
-        stats.
-      </Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Today&apos;s focus</Text>
-        <Text style={styles.cardBody}>
-          Placeholder: Push day · 45 min · 320 kcal — replace with real session data from your
-          backend.
-        </Text>
-      </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Streak</Text>
-        <Text style={styles.cardBody}>
-          Dummy streak: 2 days. This block is only for layout; hook it up to your analytics when
-          ready.
-        </Text>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Tip</Text>
-        <Text style={styles.cardBody}>
-          Scroll to check padding above the floating tab bar. All copy here is placeholder.
-        </Text>
+      <View>
+        <HomeScreenHeader name="Abhinav" />
+        <CalorieTrackerCard />
       </View>
     </ScrollView>
   );
