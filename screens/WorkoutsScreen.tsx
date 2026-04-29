@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import WeekTimeline from '../components/WeekTimeline';
 import { useTabNavigation } from '../hooks/useTabNavigation';
 import { theme } from '../theme/theme';
+import WorkoutSummaryCard from '../components/WorkoutSummaryCard';
 
 const HEADER_ICON = 24;
 
@@ -40,6 +41,13 @@ export default function WorkoutsScreen() {
       <View style={styles.timeLineWrap}>
         <WeekTimeline />
       </View>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <WorkoutSummaryCard time="45" burns="300" exerciseCount="10" level="Medium" />
+      </ScrollView>
     </View>
   );
 }
@@ -70,5 +78,13 @@ const styles = StyleSheet.create({
   timeLineWrap: {
     paddingHorizontal: 12,
     paddingTop: 2,
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 120,
   },
 });
