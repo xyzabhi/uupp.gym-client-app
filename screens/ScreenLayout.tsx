@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { theme } from '../theme/theme';
 
 type Props = {
   label: string;
@@ -20,12 +20,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.colors.background,
   },
   label: {
-    color: COLORS.text,
+    color: theme.colors.text,
     fontSize: 32,
-    fontWeight: '700',
+    fontFamily: theme.fonts.bold,
     letterSpacing: 0.5,
   },
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { theme } from '../theme/theme';
 
 const DUMMY_WEEKS = [
   { label: 'This week', value: '4 sessions', note: 'Dummy total' },
@@ -51,7 +51,7 @@ export default function ProgressScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.colors.background,
   },
   content: {
     paddingHorizontal: 20,
@@ -61,34 +61,36 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '800',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
   },
   lead: {
     fontSize: 15,
     lineHeight: 22,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
   },
   chartPlaceholder: {
     minHeight: 160,
     borderRadius: 16,
-    backgroundColor: COLORS.surfaceSubtle,
+    backgroundColor: theme.colors.surfaceSubtle,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: theme.colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
   },
   chartLabel: {
     fontSize: 15,
-    fontWeight: '700',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
     marginBottom: 8,
   },
   chartHint: {
     fontSize: 13,
     lineHeight: 18,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
     textAlign: 'center',
   },
   statsRow: {
@@ -99,44 +101,46 @@ const styles = StyleSheet.create({
   statCell: {
     flexGrow: 1,
     minWidth: '28%',
-    backgroundColor: COLORS.surfaceSubtle,
+    backgroundColor: theme.colors.surfaceSubtle,
     borderRadius: 14,
     padding: 12,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: theme.colors.border,
   },
   statValue: {
     fontSize: 18,
-    fontWeight: '800',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    fontWeight: '600',
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.semibold,
+    color: theme.colors.textMuted,
     marginBottom: 2,
   },
   statNote: {
     fontSize: 11,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
   },
   card: {
-    backgroundColor: COLORS.surfaceSubtle,
+    backgroundColor: theme.colors.surfaceSubtle,
     borderRadius: 16,
     padding: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: theme.colors.border,
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.text,
+    fontFamily: theme.fonts.bold,
+    color: theme.colors.text,
     marginBottom: 10,
   },
   cardLine: {
     fontSize: 14,
     lineHeight: 22,
-    color: COLORS.textMuted,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textMuted,
   },
 });
