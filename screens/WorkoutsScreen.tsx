@@ -1,5 +1,7 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTabNavigation } from '../context/TabNavigationContext';
 import { theme } from '../theme/theme';
 
 const DUMMY_PLANS = [
@@ -9,54 +11,65 @@ const DUMMY_PLANS = [
   { name: 'Full body (light)', detail: 'Circuit · 35 min' },
 ];
 
+const HEADER_ICON = 24;
+
 export default function WorkoutsScreen() {
+  const tabNav = useTabNavigation();
+
+  const goBack = () => {
+    tabNav?.setActiveTab('home');
+  };
+
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    >
-      <Text style={styles.title}>Workouts</Text>
-      <Text style={styles.lead}>
-        Dummy list of plans. Swap these rows for API-driven programs or user-created routines.
-      </Text>
-
-      {DUMMY_PLANS.map((plan) => (
-        <View key={plan.name} style={styles.row}>
-          <View style={styles.rowDot} />
-          <View style={styles.rowText}>
-            <Text style={styles.rowTitle}>{plan.name}</Text>
-            <Text style={styles.rowDetail}>{plan.detail}</Text>
-          </View>
-        </View>
-      ))}
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Start session</Text>
-        <Text style={styles.cardBody}>
-          Placeholder CTA area — e.g. &quot;Resume last workout&quot; or &quot;Build custom&quot;
-          when you wire navigation.
+    <View style={styles.container}>
+      <View style={styles.headerRow}>
+        <Pressable
+          onPress={goBack}
+          style={styles.headerIconBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Back to home"
+        >
+          <Ionicons name="arrow-back" size={HEADER_ICON} color={theme.colors.text} />
+        </Pressable>
+        <Text style={styles.title} numberOfLines={1}>
+          Workouts
         </Text>
+        <Pressable
+          style={styles.headerIconBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Calendar"
+        >
+          <Ionicons name="calendar-outline" size={HEADER_ICON} color={theme.colors.text} />
+        </Pressable>
       </View>
-    </ScrollView>
+
+   
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
+  container: {
     flex: 1,
     backgroundColor: theme.colors.background,
   },
-  content: {
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 120,
-    gap: 12,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+  },
+  headerIconBtn: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
-    fontSize: 28,
+    flex: 1,
+    fontSize: 20,
     fontFamily: theme.fonts.bold,
     color: theme.colors.text,
+    textAlign: 'center',
   },
   lead: {
     fontSize: 15,

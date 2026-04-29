@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import FloatingBottomNav, { TabKey } from './components/FloatingBottomNav';
+import { TabNavigationContext } from './context/TabNavigationContext';
 import { theme } from './theme/theme';
 import HomeScreen from './screens/HomeScreen';
 import WorkoutsScreen from './screens/WorkoutsScreen';
@@ -97,17 +98,19 @@ function AppShell() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
-      <Animated.View
-        style={[
-          styles.content,
-          {
-            opacity,
-            transform: [{ translateX }],
-          },
-        ]}
-      >
-        <ActiveScreen />
-      </Animated.View>
+      <TabNavigationContext.Provider value={{ setActiveTab: setActive }}>
+        <Animated.View
+          style={[
+            styles.content,
+            {
+              opacity,
+              transform: [{ translateX }],
+            },
+          ]}
+        >
+          <ActiveScreen />
+        </Animated.View>
+      </TabNavigationContext.Provider>
       <FloatingBottomNav activeKey={active} onChange={setActive} />
       <StatusBar style="dark" />
     </SafeAreaView>
