@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import FloatingBottomNav, { TabKey } from './components/FloatingBottomNav';
-import { TabNavigationContext } from './context/TabNavigationContext';
+import { TabNavigationContext } from './hooks/useTabNavigation';
 import { theme } from './theme/theme';
 import HomeScreen from './screens/HomeScreen';
 import WorkoutsScreen from './screens/WorkoutsScreen';

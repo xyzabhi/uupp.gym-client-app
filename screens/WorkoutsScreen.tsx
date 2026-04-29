@@ -1,15 +1,9 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTabNavigation } from '../context/TabNavigationContext';
+import WeekTimeline from '../components/WeekTimeline';
+import { useTabNavigation } from '../hooks/useTabNavigation';
 import { theme } from '../theme/theme';
-
-const DUMMY_PLANS = [
-  { name: 'Push day', detail: 'Chest, shoulders, triceps · 45 min' },
-  { name: 'Pull day', detail: 'Back, biceps · 50 min' },
-  { name: 'Leg day', detail: 'Quads, hamstrings, calves · 55 min' },
-  { name: 'Full body (light)', detail: 'Circuit · 35 min' },
-];
 
 const HEADER_ICON = 24;
 
@@ -43,7 +37,9 @@ export default function WorkoutsScreen() {
         </Pressable>
       </View>
 
-   
+      <View style={styles.timeLineWrap}>
+        <WeekTimeline />
+      </View>
     </View>
   );
 }
@@ -71,63 +67,8 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
     textAlign: 'center',
   },
-  lead: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-    marginBottom: 8,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderRadius: 14,
-    padding: 14,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
-  },
-  rowDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.colors.brand,
-    marginTop: 6,
-  },
-  rowText: {
-    flex: 1,
-  },
-  rowTitle: {
-    fontSize: 16,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 4,
-  },
-  rowDetail: {
-    fontSize: 13,
-    lineHeight: 18,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-  },
-  card: {
-    marginTop: 8,
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
-  },
-  cardTitle: {
-    fontSize: 14,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 8,
-  },
-  cardBody: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
+  timeLineWrap: {
+    paddingHorizontal: 12,
+    paddingTop: 2,
   },
 });
