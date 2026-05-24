@@ -185,13 +185,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: theme.fonts.semibold,
     color: theme.colors.text,
-    lineHeight: 32,
+    lineHeight: 22  
   },
   statUnit: {
     fontSize: 12,
     fontFamily: theme.fonts.semibold,
     color: theme.colors.textMuted,
-    marginTop: 2,
+    // marginTop: -5,
     textAlign: 'center',
   },
   cta: {
