@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -8,7 +8,9 @@ import {
   Text,
   View,
 } from 'react-native';
-import { theme } from '../theme/theme';
+import { useTheme } from '../hooks/useAppTheme';
+import type { AppTheme } from '../theme/theme';
+import { ms, scale } from '../utils/responsive';
 
 const GOAL_ML = 2000;
 const STEP_ML = 250;
@@ -19,6 +21,8 @@ function formatMl(n: number) {
 }
 
 export default function WaterCounter() {
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const [consumed, setConsumed] = useState(INITIAL_ML);
 
   const progressAnim = useRef(
@@ -108,7 +112,7 @@ export default function WaterCounter() {
           accessibilityLabel={`Remove ${STEP_ML} milliliters`}
           android_ripple={{ color: 'rgba(14,165,233,0.12)' }}
         >
-          <Ionicons name="remove" size={22} color={theme.colors.water} />
+          <Ionicons name="remove" size={scale(22)} color={theme.colors.water} />
         </Pressable>
         <Text style={styles.stepLabel}>{STEP_ML} ml</Text>
         <Pressable
@@ -121,78 +125,80 @@ export default function WaterCounter() {
           accessibilityLabel={`Add ${STEP_ML} milliliters`}
           android_ripple={{ color: 'rgba(14,165,233,0.12)' }}
         >
-          <Ionicons name="add" size={22} color={theme.colors.water} />
+          <Ionicons name="add" size={scale(22)} color={theme.colors.water} />
         </Pressable>
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    marginVertical: 0,
-    backgroundColor: theme.colors.card,
-    borderRadius: 20,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    ...theme.homeCardShadow,
-  },
-  amountRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginBottom: 14,
-  },
-  amountNumber: {
-    fontSize: 42,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    letterSpacing: -1,
-  },
-  amountUnit: {
-    fontSize: 14,
-    fontFamily: theme.fonts.medium,
-    color: theme.colors.textMuted,
-    letterSpacing: 0.2,
-    marginLeft: 4,
-  },
-  track: {
-    height: 8,
-    borderRadius: 999,
-    backgroundColor: theme.colors.waterSoft,
-    overflow: 'hidden',
-    marginBottom: 16,
-  },
-  trackFill: {
-    height: '100%',
-    borderRadius: 999,
-    backgroundColor: theme.colors.water,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 16,
-  },
-  stepBtn: {
-    width: 48,
-    height: 48,
-    borderRadius: 999,
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepBtnPressed: {
-    backgroundColor: theme.colors.waterSoft,
-    borderColor: theme.colors.water,
-  },
-  stepLabel: {
-    fontSize: 13,
-    fontFamily: theme.fonts.semibold,
-    color: theme.colors.textMuted,
-    minWidth: 56,
-    textAlign: 'center',
-  },
-});
+function createStyles(theme: AppTheme) {
+  return StyleSheet.create({
+    card: {
+      marginVertical: 0,
+      backgroundColor: theme.colors.card,
+      borderRadius: scale(20),
+      padding: scale(18),
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      ...theme.homeCardShadow,
+    },
+    amountRow: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      marginBottom: scale(14),
+    },
+    amountNumber: {
+      fontSize: ms(42),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.text,
+      letterSpacing: -1,
+    },
+    amountUnit: {
+      fontSize: ms(14),
+      fontFamily: theme.fonts.medium,
+      color: theme.colors.textMuted,
+      letterSpacing: 0.2,
+      marginLeft: 4,
+    },
+    track: {
+      height: scale(8),
+      borderRadius: 999,
+      backgroundColor: theme.colors.waterSoft,
+      overflow: 'hidden',
+      marginBottom: scale(16),
+    },
+    trackFill: {
+      height: '100%',
+      borderRadius: 999,
+      backgroundColor: theme.colors.water,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 16,
+    },
+    stepBtn: {
+      width: scale(48),
+      height: scale(48),
+      borderRadius: 999,
+      backgroundColor: theme.colors.surfaceSubtle,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    stepBtnPressed: {
+      backgroundColor: theme.colors.waterSoft,
+      borderColor: theme.colors.water,
+    },
+    stepLabel: {
+      fontSize: ms(13),
+      fontFamily: theme.fonts.semibold,
+      color: theme.colors.textMuted,
+      minWidth: scale(56),
+      textAlign: 'center',
+    },
+  });
+}

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../theme/theme';
+import { useTheme } from '../hooks/useAppTheme';
+import type { AppTheme } from '../theme/theme';
+import { ms } from '../utils/responsive';
 
 const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 
@@ -26,11 +28,8 @@ export type WeekDayItem = {
 };
 
 export type WeekTimelineProps = {
-  /** Week that contains this date (Monday–Sunday). Defaults to today. */
   referenceDate?: Date;
-  /** Controlled selection index 0–6 (Mon–Sun). */
   selectedIndex?: number;
-  /** Uncontrolled default when `selectedIndex` is omitted. */
   defaultSelectedIndex?: number;
   onSelect?: (index: number) => void;
 };
@@ -41,6 +40,8 @@ export default function WeekTimeline({
   defaultSelectedIndex,
   onSelect,
 }: WeekTimelineProps) {
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const todayIdx = indexInWeekMonday(referenceDate);
 
   const [internalIndex, setInternalIndex] = useState(
@@ -106,44 +107,46 @@ export default function WeekTimeline({
   );
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  col: {
-    flex: 1,
-    minWidth: 0,
-  },
-  colDivider: {
-    borderLeftWidth: StyleSheet.hairlineWidth,
-    borderLeftColor: theme.colors.border,
-  },
-  cell: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 4,
-    marginHorizontal: 2,
-    borderRadius: 12,
-  },
-  cellSelected: {
-    backgroundColor: theme.colors.brand,
-  },
-  cellPressed: {
-    opacity: 0.85,
-  },
-  weekday: {
-    fontSize: 14,
-    color: theme.colors.textMuted,
-    marginBottom: 2,
-  },
-  dateNum: {
-    fontSize: 16,
-    fontFamily: theme.fonts.semibold,
-    color: theme.colors.text,
-  },
-  textSelected: {
-    color: theme.colors.background,
-  },
-});
+function createStyles(theme: AppTheme) {
+  return StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    col: {
+      flex: 1,
+      minWidth: 0,
+    },
+    colDivider: {
+      borderLeftWidth: StyleSheet.hairlineWidth,
+      borderLeftColor: theme.colors.border,
+    },
+    cell: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 6,
+      paddingHorizontal: 4,
+      marginHorizontal: 2,
+      borderRadius: 12,
+    },
+    cellSelected: {
+      backgroundColor: theme.colors.brand,
+    },
+    cellPressed: {
+      opacity: 0.85,
+    },
+    weekday: {
+      fontSize: ms(12),
+      color: theme.colors.textMuted,
+      marginBottom: 2,
+    },
+    dateNum: {
+      fontSize: ms(15),
+      fontFamily: theme.fonts.semibold,
+      color: theme.colors.text,
+    },
+    textSelected: {
+      color: theme.colors.onBrandSurface,
+    },
+  });
+}

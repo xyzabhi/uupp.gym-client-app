@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   type ImageSourcePropType,
   Pressable,
@@ -10,13 +10,14 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import AppScreenHeader from '../components/AppScreenHeader';
 import WeekTimeline from '../components/WeekTimeline';
+import { useTheme } from '../hooks/useAppTheme';
 import { useFloatingTabBarInset } from '../hooks/useFloatingTabBarInset';
+import { useResponsive } from '../hooks/useResponsive';
 import { useTabNavigation } from '../hooks/useTabNavigation';
-import { theme } from '../theme/theme';
+import type { AppTheme } from '../theme/theme';
+import { ms, scale } from '../utils/responsive';
 import WorkoutSummaryCard from '../components/WorkoutSummaryCard';
 import WorkoutCard from '../components/WorkoutCard';
-
-const HEADER_ICON = 24;
 
 const WORKOUT_IMAGES: ImageSourcePropType[] = [
   require('../assets/images/workouts/pushday.png'),
@@ -70,8 +71,14 @@ const TODAY_EXERCISES = [
 ] as const;
 
 export default function WorkoutsScreen() {
-  const tabNav = useTabNavigation();
+  const theme = useTheme();
+  const { screenPadding } = useResponsive();
   const { tabBarInset } = useFloatingTabBarInset();
+  const styles = useMemo(
+    () => createStyles(theme, screenPadding),
+    [theme, screenPadding],
+  );
+  const tabNav = useTabNavigation();
 
   const goBack = () => {
     tabNav?.setActiveTab('home');
@@ -92,7 +99,7 @@ export default function WorkoutsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Back to home"
           >
-            <Ionicons name="arrow-back" size={HEADER_ICON} color={theme.colors.text} />
+            <Ionicons name="arrow-back" size={scale(24)} color={theme.colors.text} />
           </Pressable>
         }
         right={
@@ -101,7 +108,7 @@ export default function WorkoutsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Calendar"
           >
-            <Ionicons name="calendar-outline" size={HEADER_ICON} color={theme.colors.text} />
+            <Ionicons name="calendar-outline" size={scale(24)} color={theme.colors.text} />
           </Pressable>
         }
       />
@@ -134,7 +141,7 @@ export default function WorkoutsScreen() {
           accessibilityRole="button"
           accessibilityLabel="Start workout"
         >
-          <Ionicons name="play" size={22} color="#FFFFFF" style={styles.startBtnIcon} />
+          <Ionicons name="play" size={scale(22)} color={theme.colors.onBrand} style={styles.startBtnIcon} />
           <Text style={styles.startBtnLabel}>Start workout</Text>
         </Pressable>
       </View>
@@ -142,62 +149,64 @@ export default function WorkoutsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  headerIconBtn: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  timeLineWrap: {
-    paddingHorizontal: theme.spacing.xl,
-    paddingTop: 2,
-  },
-  scroll: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: theme.spacing.xl,
-    paddingTop: theme.spacing.lg,
-    paddingBottom: theme.spacing.lg,
-    gap: theme.spacing.lg,
-  },
-  workoutTitle: {
-    fontSize: 16,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginTop: 4,
-    marginBottom: 4,
-  },
-  ctaBar: {
-    paddingHorizontal: theme.spacing.xl,
-    paddingTop: theme.spacing.md,
-    backgroundColor: 'transparent',
-  },
-  startBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    minHeight: 52,
-    paddingHorizontal: 24,
-    borderRadius: 16,
-    backgroundColor: theme.colors.brand,
-  },
-  startBtnPressed: {
-    opacity: 0.88,
-  },
-  startBtnIcon: {
-    marginLeft: 2,
-  },
-  startBtnLabel: {
-    fontSize: 17,
-    fontFamily: theme.fonts.bold,
-    color: '#FFFFFF',
-    letterSpacing: -0.2,
-  },
-});
+function createStyles(theme: AppTheme, screenPadding: number) {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    headerIconBtn: {
+      width: scale(40),
+      height: scale(40),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    timeLineWrap: {
+      paddingHorizontal: screenPadding,
+      paddingTop: 2,
+    },
+    scroll: {
+      flex: 1,
+    },
+    scrollContent: {
+      paddingHorizontal: screenPadding,
+      paddingTop: theme.spacing.lg,
+      paddingBottom: theme.spacing.lg,
+      gap: theme.spacing.lg,
+    },
+    workoutTitle: {
+      fontSize: ms(16),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.text,
+      marginTop: 4,
+      marginBottom: 4,
+    },
+    ctaBar: {
+      paddingHorizontal: screenPadding,
+      paddingTop: theme.spacing.md,
+      backgroundColor: 'transparent',
+    },
+    startBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+      minHeight: scale(52),
+      paddingHorizontal: scale(24),
+      borderRadius: scale(16),
+      backgroundColor: theme.colors.brand,
+    },
+    startBtnPressed: {
+      opacity: 0.88,
+    },
+    startBtnIcon: {
+      marginLeft: 2,
+    },
+    startBtnLabel: {
+      fontSize: ms(17),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.onBrand,
+      letterSpacing: -0.2,
+    },
+  });
+}

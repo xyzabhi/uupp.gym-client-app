@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AppScreenHeader from '../components/AppScreenHeader';
@@ -6,11 +6,12 @@ import MetricAreaChart, {
   METRIC_CHART_LABELS,
   type MetricChartPreset,
 } from '../components/MetricAreaChart';
+import { useTheme } from '../hooks/useAppTheme';
 import { useFloatingTabBarInset } from '../hooks/useFloatingTabBarInset';
+import { useResponsive } from '../hooks/useResponsive';
 import { useTabNavigation } from '../hooks/useTabNavigation';
-import { theme } from '../theme/theme';
-
-const HEADER_ICON = 24;
+import type { AppTheme } from '../theme/theme';
+import { ms, scale } from '../utils/responsive';
 
 const DUMMY_WEEKS = [
   { label: 'This week', value: '4 sessions', note: 'Dummy total' },
@@ -28,8 +29,14 @@ const CHART_ORDER: MetricChartPreset[] = [
 const WEEK_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export default function ProgressScreen() {
-  const tabNav = useTabNavigation();
+  const theme = useTheme();
+  const { screenPadding } = useResponsive();
   const { tabBarInset } = useFloatingTabBarInset();
+  const styles = useMemo(
+    () => createStyles(theme, screenPadding),
+    [theme, screenPadding],
+  );
+  const tabNav = useTabNavigation();
 
   const goBack = () => {
     tabNav?.setActiveTab('home');
@@ -46,7 +53,7 @@ export default function ProgressScreen() {
             accessibilityRole="button"
             accessibilityLabel="Back to home"
           >
-            <Ionicons name="arrow-back" size={HEADER_ICON} color={theme.colors.text} />
+            <Ionicons name="arrow-back" size={scale(24)} color={theme.colors.text} />
           </Pressable>
         }
         right={
@@ -55,7 +62,7 @@ export default function ProgressScreen() {
             accessibilityRole="button"
             accessibilityLabel="Calendar"
           >
-            <Ionicons name="calendar-outline" size={HEADER_ICON} color={theme.colors.text} />
+            <Ionicons name="calendar-outline" size={scale(24)} color={theme.colors.text} />
           </Pressable>
         }
       />
@@ -103,107 +110,109 @@ export default function ProgressScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  headerIconBtn: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  scroll: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  content: {
-    paddingHorizontal: theme.spacing.xl,
-    paddingTop: theme.spacing.md,
-    gap: theme.spacing.lg,
-  },
-  lead: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-  },
-  chartCard: {
-    borderRadius: 16,
-    backgroundColor: theme.colors.background,
-    paddingTop: theme.spacing.lg,
-    paddingBottom: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-  },
-  chartTitle: {
-    fontSize: 15,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 4,
-    paddingHorizontal: 4,
-  },
-  weekAxis: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 8,
-    marginTop: 4,
-  },
-  weekAxisLabel: {
-    fontSize: 11,
-    fontFamily: theme.fonts.medium,
-    color: theme.colors.textMuted,
-    width: 32,
-    textAlign: 'center',
-  },
-  statsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  statCell: {
-    flexGrow: 1,
-    minWidth: '28%',
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderRadius: 14,
-    padding: 12,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
-  },
-  statValue: {
-    fontSize: 18,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 4,
-  },
-  statLabel: {
-    fontSize: 12,
-    fontFamily: theme.fonts.semibold,
-    color: theme.colors.textMuted,
-    marginBottom: 2,
-  },
-  statNote: {
-    fontSize: 11,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-  },
-  card: {
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
-  },
-  cardTitle: {
-    fontSize: 14,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.text,
-    marginBottom: 10,
-  },
-  cardLine: {
-    fontSize: 14,
-    lineHeight: 22,
-    fontFamily: theme.fonts.regular,
-    color: theme.colors.textMuted,
-  },
-});
+function createStyles(theme: AppTheme, screenPadding: number) {
+  return StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    headerIconBtn: {
+      width: scale(40),
+      height: scale(40),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    scroll: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    content: {
+      paddingHorizontal: screenPadding,
+      paddingTop: theme.spacing.md,
+      gap: theme.spacing.lg,
+    },
+    lead: {
+      fontSize: ms(15),
+      lineHeight: ms(22),
+      fontFamily: theme.fonts.regular,
+      color: theme.colors.textMuted,
+    },
+    chartCard: {
+      borderRadius: scale(16),
+      backgroundColor: theme.colors.background,
+      paddingTop: theme.spacing.lg,
+      paddingBottom: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.md,
+    },
+    chartTitle: {
+      fontSize: ms(15),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.text,
+      marginBottom: 4,
+      paddingHorizontal: 4,
+    },
+    weekAxis: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 8,
+      marginTop: 4,
+    },
+    weekAxisLabel: {
+      fontSize: ms(11),
+      fontFamily: theme.fonts.medium,
+      color: theme.colors.textMuted,
+      width: scale(32),
+      textAlign: 'center',
+    },
+    statsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 10,
+    },
+    statCell: {
+      flexGrow: 1,
+      minWidth: '28%',
+      backgroundColor: theme.colors.surfaceSubtle,
+      borderRadius: scale(14),
+      padding: scale(12),
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.border,
+    },
+    statValue: {
+      fontSize: ms(18),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.text,
+      marginBottom: 4,
+    },
+    statLabel: {
+      fontSize: ms(12),
+      fontFamily: theme.fonts.semibold,
+      color: theme.colors.textMuted,
+      marginBottom: 2,
+    },
+    statNote: {
+      fontSize: ms(11),
+      fontFamily: theme.fonts.regular,
+      color: theme.colors.textMuted,
+    },
+    card: {
+      backgroundColor: theme.colors.surfaceSubtle,
+      borderRadius: scale(16),
+      padding: scale(16),
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.border,
+    },
+    cardTitle: {
+      fontSize: ms(14),
+      fontFamily: theme.fonts.bold,
+      color: theme.colors.text,
+      marginBottom: 10,
+    },
+    cardLine: {
+      fontSize: ms(14),
+      lineHeight: ms(22),
+      fontFamily: theme.fonts.regular,
+      color: theme.colors.textMuted,
+    },
+  });
+}

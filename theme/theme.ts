@@ -1,25 +1,9 @@
 import { Platform } from 'react-native';
-import { COLORS } from './colors';
+import { DARK_COLORS, LIGHT_COLORS, type AppColors } from './colors';
 import { fonts } from './fonts';
 
-/**
- * iOS shadow + Android elevation for standard home cards (matches across surface widgets).
- */
-const HOME_CARD_SHADOW = Platform.select({
-  ios: {
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.06,
-    shadowRadius: 20,
-  },
-  android: { elevation: 3 },
-  default: {},
-});
+export type ColorScheme = 'light' | 'dark';
 
-/**
- * App design tokens. Use `theme.colors` for colors (includes `background`, etc.)
- * and `theme.spacing` for layout rhythm.
- */
 export const spacing = {
   xs: 4,
   sm: 8,
@@ -30,11 +14,37 @@ export const spacing = {
   '3xl': 32,
 } as const;
 
-export const theme = {
-  colors: COLORS,
-  spacing,
-  fonts,
-  homeCardShadow: HOME_CARD_SHADOW ?? {},
-} as const;
+function homeCardShadow(shadowColor: string) {
+  return Platform.select({
+    ios: {
+      shadowColor,
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.06,
+      shadowRadius: 20,
+    },
+    android: { elevation: 3 },
+    default: {},
+  });
+}
 
-export type AppTheme = typeof theme;
+export type AppTheme = {
+  scheme: ColorScheme;
+  colors: AppColors;
+  spacing: typeof spacing;
+  fonts: typeof fonts;
+  homeCardShadow: ReturnType<typeof homeCardShadow>;
+};
+
+export function createAppTheme(scheme: ColorScheme): AppTheme {
+  const colors = scheme === 'dark' ? DARK_COLORS : LIGHT_COLORS;
+  return {
+    scheme,
+    colors,
+    spacing,
+    fonts,
+    homeCardShadow: homeCardShadow(colors.shadow) ?? {},
+  };
+}
+
+/** Static light theme — prefer `useTheme()` in components */
+export const theme = createAppTheme('light');

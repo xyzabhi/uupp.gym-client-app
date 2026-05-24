@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import {
   Image,
   Platform,
@@ -7,7 +8,9 @@ import {
   Text,
   View,
 } from 'react-native';
-import { theme } from '../theme/theme';
+import { useTheme } from '../hooks/useAppTheme';
+import type { AppTheme } from '../theme/theme';
+import { ms, scale } from '../utils/responsive';
 
 type Meal = {
   id: string;
@@ -40,16 +43,20 @@ const DUMMY_MEALS: Meal[] = [
 const MEALS_GOAL = 5;
 const MEALS_LOGGED = DUMMY_MEALS.length;
 
-/** Circle diameter */
-const DIAM = 56;
 /** How much each avatar overlaps the previous (horizontal stack). */
 const OVERLAP = 22;
 
-function MealChip({ meal }: { meal: Meal }) {
+type MealChipProps = {
+  meal: Meal;
+  diam: number;
+  styles: ReturnType<typeof createStyles>;
+};
+
+function MealChip({ meal, diam, styles }: MealChipProps) {
   return (
     <Image
       source={{ uri: meal.imageUrl }}
-      style={styles.thumb}
+      style={[styles.thumb, { width: diam, height: diam }]}
       resizeMode="cover"
       accessibilityIgnoresInvertColors
     />
@@ -57,6 +64,10 @@ function MealChip({ meal }: { meal: Meal }) {
 }
 
 export default function MealsCard() {
+  const theme = useTheme();
+  const diam = scale(56);
+  const styles = useMemo(() => createStyles(theme, diam), [theme, diam]);
+
   return (
     <View style={styles.card}>
       <View style={styles.row}>
@@ -73,7 +84,7 @@ export default function MealsCard() {
               accessibilityLabel={meal.name}
               accessibilityRole="image"
             >
-              <MealChip meal={meal} />
+              <MealChip meal={meal} diam={diam} styles={styles} />
             </View>
           ))}
         </View>
@@ -81,12 +92,14 @@ export default function MealsCard() {
         <Pressable
           style={({ pressed }) => [
             styles.addMealBtn,
-            pressed ? styles.addMealBtnPressed : undefined,
+            pressed && styles.addMealBtnPressed,
           ]}
           accessibilityRole="button"
           accessibilityLabel="Add new meal"
         >
-          <Ionicons name="add-circle" size={18} color={theme.colors.background} />
+          <View style={styles.addIconCircle}>
+            <Ionicons name="add" size={scale(22)} color={theme.colors.onBrand} />
+          </View>
           <Text style={styles.addMealLabel}>Add meal</Text>
         </Pressable>
       </View>
@@ -94,57 +107,63 @@ export default function MealsCard() {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: theme.colors.card,
-    borderRadius: 20,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    ...theme.homeCardShadow,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  stack: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    minWidth: 0,
-  },
-  stackSlot: {
-    width: DIAM,
-  },
-  thumb: {
-    width: DIAM,
-    height: DIAM,
-    borderRadius: 999,
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderWidth: 2,
-    borderColor: theme.colors.card,
-  },
-  addMealBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    flexShrink: 0,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: theme.colors.brand,
-    borderWidth: 1,
-    borderColor: theme.colors.background,
-  },
-  addMealBtnPressed: {
-    opacity: 0.9,
-  },
-  addMealLabel: {
-    fontSize: 14,
-    fontFamily: theme.fonts.bold,
-    color: theme.colors.background,
-  },
-});
+function createStyles(theme: AppTheme, diam: number) {
+  return StyleSheet.create({
+    card: {
+      backgroundColor: theme.colors.card,
+      borderRadius: scale(20),
+      padding: scale(18),
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      ...theme.homeCardShadow,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+    stack: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flex: 1,
+      minWidth: 0,
+    },
+    stackSlot: {
+      width: diam,
+    },
+    thumb: {
+      borderRadius: 999,
+      backgroundColor: theme.colors.surfaceSubtle,
+      borderWidth: 2,
+      borderColor: theme.colors.card,
+    },
+    addMealBtn: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: scale(6),
+      flexShrink: 0,
+      minWidth: scale(64),
+      paddingVertical: scale(2),
+    },
+    addMealBtnPressed: {
+      opacity: 0.82,
+      transform: [{ scale: 0.97 }],
+    },
+    addIconCircle: {
+      width: scale(44),
+      height: scale(44),
+      borderRadius: scale(22),
+      backgroundColor: theme.colors.brand,
+      alignItems: 'center',
+      justifyContent: 'center',
+      ...theme.homeCardShadow,
+    },
+    addMealLabel: {
+      fontSize: ms(12),
+      fontFamily: theme.fonts.medium,
+      color: theme.colors.textMuted,
+      letterSpacing: 0.1,
+    },
+  });
+}
